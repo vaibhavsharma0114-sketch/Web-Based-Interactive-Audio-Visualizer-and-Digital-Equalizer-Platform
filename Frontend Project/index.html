@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AudioPulse Studio - Audio Visualizer & Equalizer</title>
+  
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Semantic Main Wrapper -->
+  <main class="page-container">
+    
+    <!-- Top Branding Header -->
+    <header class="app-header">
+      <div class="header-brand">
+        <div class="logo-icon small"></div>
+        <span>AudioPulse Studio</span>
+      </div>
+      <div class="user-badge">
+        <span>Web Audio API Dashboard</span>
+      </div>
+    </header>
+
+    <!-- Main Content Layout Container -->
+    <div class="main-layout">
+      
+      <!-- Section 1: Audio Source Selection Bar -->
+      <section class="top-bar" aria-label="Audio Sources">
+        <div class="audio-source-wrapper">
+          <div class="source-group">
+            <label for="sample-songs">Select Track:</label>
+            <select id="sample-songs">
+              <option value="">-- Choose Preset Song --</option>
+              <option value="songs/AKHIYAN.mp3">AKHIYAN.mp3</option>
+              <option value="songs/Deewane.mp3">Deewane.mp3</option>
+            </select>
+          </div>
+
+          <span class="source-divider">OR</span>
+
+          <div class="source-group">
+            <label for="audio-file">Upload MP3:</label>
+            <input type="file" id="audio-file" accept="audio/*">
+          </div>
+
+          <div class="source-group">
+            <label for="cover-file">Upload Cover:</label>
+            <input type="file" id="cover-file" accept="image/*">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Main Music Player Card -->
+      <section class="player-card" aria-label="Music Player Controls">
+        <div class="album-art-wrapper">
+          <img id="album-art" src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=500&auto=format&fit=crop" alt="Album Cover">
+        </div>
+
+        <div class="track-details">
+          <h1 id="current-track-name">Select a Song to Play</h1>
+          <p>AudioPulse Engine</p>
+        </div>
+
+        <!-- Progress Scrubber Bar -->
+        <div class="scrubber-wrapper">
+          <span id="current-time">0:00</span>
+          <input type="range" id="seek-bar" value="0" max="100" aria-label="Seek track">
+          <span id="duration-time">0:00</span>
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="media-controls">
+          <button id="rewind-btn" class="control-btn" title="Rewind 10s">⏮</button>
+          <button id="play-pause-btn" class="control-btn play-btn" title="Play / Pause">▶</button>
+          <button id="forward-btn" class="control-btn" title="Forward 10s">⏭</button>
+        </div>
+      </section>
+
+      <!-- Section 3: Equalizer & Frequency Visualizer Studio -->
+      <section class="studio-card" aria-label="Equalizer Studio">
+        <div class="panel-header">
+          <h2>Frequency Visualizer & Equalizer</h2>
+        </div>
+
+        <!-- Canvas for Frequency Bars -->
+        <canvas id="visualizer" aria-label="Sound frequency visualizer canvas"></canvas>
+
+        <!-- EQ Preset Buttons -->
+        <div class="presets-wrapper">
+          <span class="presets-label">Equalizer Presets:</span>
+          <div class="preset-buttons">
+            <button id="btn-flat" class="preset-btn">Flat</button>
+            <button id="btn-bass" class="preset-btn">Bass Boost</button>
+            <button id="btn-rock" class="preset-btn">Rock</button>
+            <button id="btn-pop" class="preset-btn">Pop</button>
+          </div>
+        </div>
+
+        <!-- Vertical Equalizer Rack -->
+        <div class="rack">
+          <div class="channel">
+            <span class="fader-readout" id="bass-val">0 dB</span>
+            <input type="range" id="bass" class="fader" min="-20" max="20" value="0" step="1" aria-label="Bass gain">
+            <label for="bass">Bass<small>250 Hz</small></label>
+          </div>
+
+          <div class="channel">
+            <span class="fader-readout" id="mid-val">0 dB</span>
+            <input type="range" id="mid" class="fader" min="-20" max="20" value="0" step="1" aria-label="Mid gain">
+            <label for="mid">Mid<small>1000 Hz</small></label>
+          </div>
+
+          <div class="channel">
+            <span class="fader-readout" id="treble-val">0 dB</span>
+            <input type="range" id="treble" class="fader" min="-20" max="20" value="0" step="1" aria-label="Treble gain">
+            <label for="treble">Treble<small>4000 Hz</small></label>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="app-footer">
+    <p>&copy; 2026 AudioPulse Studio. Client-Side Web Audio API Platform.</p>
+  </footer>
+
+  <!-- Shared Audio Tag -->
+  <audio id="audio-player"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
